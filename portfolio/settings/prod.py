@@ -12,11 +12,13 @@ Optional environment:
     DJANGO_SSL_REDIRECT=1  force https redirects
 """
 import os
+from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 
-from .base import BASE_DIR
+from .base import BASE_DIR, resolve_allowed_hosts, resolve_csrf_origins
 
+_on_vercel = bool(os.environ.get("VERCEL"))
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
@@ -27,32 +29,22 @@ if not SECRET_KEY or "dev-only" in SECRET_KEY:
         "get_random_secret_key; print(get_random_secret_key())\"`)."
     )
 
-_hosts = os.environ.get("DJANGO_ALLOWED_HOSTS", "")
-if _hosts:
-    ALLOWED_HOSTS = [h.strip() for h in _hosts.split(",") if h.strip()]
-elif os.environ.get("VERCEL"):
-    ALLOWED_HOSTS = [".vercel.app"]
-    for _env_key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
-        _val = os.environ.get(_env_key, "").strip()
-        if _val and _val not in ALLOWED_HOSTS:
-            ALLOWED_HOSTS.append(_val)
-else:
+ALLOWED_HOSTS = resolve_allowed_hosts(
+    os.environ.get("DJANGO_ALLOWED_HOSTS", ""),
+    include_vercel=_on_vercel,
+)
+if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must be set in production.")
 
-_csrf_origins = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "")
-if _csrf_origins:
-    CSRF_TRUSTED_ORIGINS = [o.strip() for o in _csrf_origins.split(",") if o.strip()]
-else:
-    CSRF_TRUSTED_ORIGINS = [
-        f"https://*{h}" if h.startswith(".") else f"https://{h}"
-        for h in ALLOWED_HOSTS
-        if h not in ("*", "127.0.0.1", "localhost")
-    ]
+CSRF_TRUSTED_ORIGINS = resolve_csrf_origins(
+    ALLOWED_HOSTS, os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "")
+)
 
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        # Vercel's deployment dir (/var/task) is read-only and db.sqlite3 is gitignored.
+        "NAME": Path("/tmp/db.sqlite3") if _on_vercel else BASE_DIR / "db.sqlite3",
     }
 }
 
