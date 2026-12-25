@@ -8,7 +8,12 @@ from .base import BASE_DIR
 
 DEBUG = True
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-not-secret-change-me-in-production")
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+_hosts = os.environ.get("DJANGO_ALLOWED_HOSTS", "")
+ALLOWED_HOSTS = (
+    [h.strip() for h in _hosts.split(",") if h.strip()]
+    if _hosts
+    else ["127.0.0.1", "localhost"]
+)
 
 DATABASES = {
     "default": {
