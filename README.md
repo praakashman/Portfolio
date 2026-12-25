@@ -1,25 +1,14 @@
-# Cartographic Portfolio — Django Edition
+# My Portfolio — [portfolio-silk-rho-28.vercel.app](https://portfolio-silk-rho-28.vercel.app/)
 
-A functional Django implementation of the interactive archival-map portfolio
-for **Prakashman Singh Thakuri** (Python, Data & CS @ TU Kathmandu). Every
-section of the site is backed by the database and editable in the Django
-admin — nothing content-bearing is hardcoded.
+<p align="center">
+  <a href="https://portfolio-silk-rho-28.vercel.app/">
+    <img src="assets/profile.jpg" alt="Prakashman Singh Thakuri" width="220">
+  </a>
+</p>
 
-## Quickstart
-
-```bash
-cd django-portfolio
-python -m venv .venv && source .venv/bin/activate   # optional but recommended
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_data            # 15 nodes, 5 eras, 4 essays, site meta
-python manage.py createsuperuser      # for /admin/
-python manage.py runserver
-# → http://127.0.0.1:8000/
-```
-
-Demo admin created during development: user `atlas`, password
-`atlas-admin-2026` — **change or recreate it before any real deployment**.
+<h2 align="center">
+  <a href="https://portfolio-silk-rho-28.vercel.app/">Welcome to my portfolio</a>
+</h2>
 
 ## What is functional (section by section)
 
@@ -118,3 +107,4 @@ python manage.py test        # 64 tests across nine suites, split by sector:
   across workers.
 - The plate is fully self-drawn SVG — no external tiles or requests, so the
   site works offline and nothing third-party is loaded.
+
