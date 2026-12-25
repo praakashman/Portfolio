@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakashman Singh Thakuri — Cartographic Portfolio</title>
+<meta name="description" content="An interactive archival-map portfolio of Prakashman Singh Thakuri — Python, Data & CS @ TU Kathmandu. Explore experience, projects, writing and interests as nodes on a hand-drawn atlas plate.">
+<meta name="theme-color" content="#eee3c8">
+<meta property="og:title" content="Prakashman Singh Thakuri — Cartographic Portfolio">
+<meta property="og:description" content="An interactive archival-map portfolio: experience, projects, writing and interests mapped as nodes on a hand-drawn atlas plate.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23f6efdb' stroke='%232b2216'/%3E%3Cpath d='M12 4 L13.8 10.2 L20 12 L13.8 13.8 L12 20 L10.2 13.8 L4 12 L10.2 10.2 Z' fill='%23963f28'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Prakashman Singh Thakuri","jobTitle":"Software Engineer — Python & Data","address":{"@type":"PostalAddress","addressLocality":"Kalanki, Kathmandu","addressCountry":"NP"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Tribhuvan University"},"knowsAbout":["Python","Django","Data Science","Exploratory Data Analysis","SQL","APIs"],"sameAs":["https://linkedin.com/in/prakashman","https://github.com/praakashman","https://medium.com/@prakashman","https://x.com/praakashman"]}
+</script>
+<link rel="stylesheet" href="{% static 'atlas/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'atlas/css/map.css' %}">
+<link rel="stylesheet" href="{% static 'atlas/css/chrome.css' %}">
+<link rel="stylesheet" href="{% static 'atlas/css/panels.css' %}">
+<link rel="stylesheet" href="{% static 'atlas/css/cv.css' %}">
+<link rel="stylesheet" href="{% static 'atlas/css/adaptive.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body{% block body_attr %}{% endblock %}>
+{% block content %}{% endblock %}
+</body>
+</html>

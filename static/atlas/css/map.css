@@ -1,0 +1,69 @@
+
+/* ---------- stage & map layer ---------- */
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,var(--parch) 60%,var(--parch2) 100%);touch-action:none;cursor:grab}
+#stage.dragging{cursor:grabbing}
+#mapLayer{position:absolute;left:0;top:0;width:2400px;height:1600px;transform-origin:0 0;will-change:transform}
+#plate{position:absolute;left:0;top:0;width:2400px;height:1600px;display:block}
+#plate text{font-family:var(--serif);fill:var(--ink)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.5;mix-blend-mode:multiply}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(90% 80% at 50% 45%,transparent 55%,rgba(60,45,24,.2) 100%)}
+
+/* plate furniture */
+.frm{fill:none;stroke:var(--ink);vector-effect:non-scaling-stroke}
+.pfill{fill:var(--parch2);opacity:.38}
+.grat line{stroke:var(--ink);opacity:.12;vector-effect:non-scaling-stroke;stroke-width:1}
+.grat text{opacity:.5}
+.coast{fill:none;stroke:var(--ink);opacity:.55;vector-effect:non-scaling-stroke}
+.nepal{fill:rgba(150,120,60,.1);stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.river{fill:none;stroke:#4d5f6b;opacity:.45;vector-effect:non-scaling-stroke}
+.valley{fill:none;stroke:var(--ink);stroke-dasharray:4 4;opacity:.6;vector-effect:non-scaling-stroke}
+.peak{fill:var(--ink);opacity:.5}
+.placelabel{letter-spacing:.5em;opacity:.42}
+.smalllabel{letter-spacing:.28em;opacity:.5}
+.italiclabel{font-style:italic;letter-spacing:.35em;opacity:.35}
+.caption{letter-spacing:.3em;opacity:.6}
+.rose-ring{fill:none;stroke:var(--ink);opacity:.7;vector-effect:non-scaling-stroke}
+.rose-n{fill:var(--rust);stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke}
+.rose-ew{fill:var(--ink);opacity:.45;vector-effect:non-scaling-stroke}
+.scalebar{stroke:var(--ink);opacity:.7;vector-effect:non-scaling-stroke}
+.tickline{stroke:var(--ink);opacity:.6;vector-effect:non-scaling-stroke}
+
+/* routes */
+#routes path{fill:none;stroke:var(--rust);stroke-width:1.4;stroke-dasharray:1.5 7;stroke-linecap:round;opacity:.32;vector-effect:non-scaling-stroke}
+#routes path.on{opacity:.95;animation:dashmove 30s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-420}}
+
+/* ---------- markers ---------- */
+#markers{position:absolute;inset:0}
+.marker{position:absolute;width:0;height:0;transform-origin:0 0;transform:scale(var(--inv,1));transition:opacity .35s;cursor:pointer}
+.marker .pin{position:absolute;left:-13px;top:-45px;width:26px;height:26px;display:block;color:inherit}
+.marker .pin::after{content:"";position:absolute;left:12px;top:24px;width:1.6px;height:16px;background:currentColor;opacity:.85}
+.marker .pin::before{content:"";position:absolute;left:10.4px;top:40px;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.8}
+.marker svg{width:26px;height:26px;display:block}
+.bgc{fill:var(--card);stroke:currentColor;stroke-width:1.5}
+.fg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.marker.port .bgc{stroke-dasharray:2.5 3}
+.cat-experience{color:var(--exp)}
+.cat-projects{color:var(--prj)}
+.cat-writing{color:var(--wri)}
+.cat-interests{color:var(--int)}
+.marker.future{opacity:.24}
+.marker.past{opacity:.6}
+.marker.off{opacity:0;pointer-events:none;visibility:hidden}
+.marker.hot .bgc,.marker.sel .bgc{fill:#fff8e6}
+.marker.sel .bgc{stroke-width:2.6}
+.marker.sel{z-index:6}
+.marker.hot{z-index:5}
+.lbl{position:absolute;white-space:nowrap;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;background:rgba(246,239,219,.9);border:1px solid var(--line);color:var(--ink);padding:2px 8px;border-radius:3px;box-shadow:0 2px 6px rgba(43,34,22,.14);pointer-events:none;opacity:0;transition:opacity .25s}
+#markers:not(.z-out) .marker .lbl{opacity:.96}
+#markers.z-out .marker.sel .lbl,#markers.z-out .marker.hot .lbl{opacity:.96}
+.lbl-n{bottom:14px;left:0;transform:translateX(-50%)}
+.lbl-s{top:8px;left:0;transform:translateX(-50%)}
+.lbl-e{left:16px;top:-26px}
+.lbl-w{right:16px;top:-26px}
+
+/* tooltip */
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--card);border:1px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:8px 12px;max-width:260px;opacity:0;transform:translate(-50%,calc(-100% - 14px));transition:opacity .15s;font-size:13px;left:0;top:0}
+#tip.on{opacity:1}
+#tip .t-title{font-weight:700}
+#tip .t-meta{color:var(--ink-soft);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}

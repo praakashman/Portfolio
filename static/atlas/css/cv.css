@@ -1,0 +1,15 @@
+/* ---------- printable CV view ---------- */
+#cvView{position:fixed;inset:0;z-index:80;background:#f8f4e9;overflow:auto;display:none}
+body.cv-open #cvView{display:block}
+#cvView .cv{max-width:760px;margin:0 auto;padding:46px 28px 90px}
+#cvView h1{font-size:2rem;margin:0 0 2px}
+#cvView .cv-sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:4px}
+#cvView .cv-meta{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);margin-bottom:8px}
+#cvView h2{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:5px;margin:26px 0 12px}
+#cvView h3{font-size:1rem;margin:0 0 2px}
+#cvView .cv-item{margin-bottom:14px}
+#cvView .cv-dates{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft)}
+#cvView ul{margin:6px 0 0;padding-left:1.2em;font-size:.9rem;line-height:1.6}
+#cvView .cv-links{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem}
+#cvClose{position:sticky;top:14px;float:right;margin-right:-8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--ink);background:var(--card);display:grid;place-items:center;font-size:1rem;z-index:2}
+

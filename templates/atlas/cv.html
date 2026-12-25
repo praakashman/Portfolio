@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}<title>CV — {{ meta.name }}</title>{% endblock %}
+{% block body_attr %} class="cv-open"{% endblock %}
+{% block content %}
+<section id="cvView">
+  <a id="cvClose" href="/" aria-label="Back to the atlas">✕</a>
+  <article class="cv">
+    <h1>{{ meta.name }}</h1>
+    <div class="cv-sub">{{ meta.tagline }} · {{ meta.location }}</div>
+    <div class="cv-links">
+      {% for l in meta.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} — {{ l.handle }}</a>{% endfor %}
+    </div>
+    <div class="cv-meta">Compiled from the owner’s CV · current to {{ meta.updated }} · rendered by Django</div>
+
+    <h2>Summary</h2>
+    {{ meta.summary_html|safe }}
+
+    <h2>Experience</h2>
+    {% for item in experience %}
+    <div class="cv-item">
+      <h3>{{ item.n.title }} — {{ item.org }}</h3>
+      <div class="cv-dates">{{ item.range }}</div>
+      <ul>{% for h in item.n.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+    </div>
+    {% empty %}
+    <p class="cv-meta">No experience entries tagged in the admin yet.</p>
+    {% endfor %}
+
+    <h2>Education</h2>
+    {% for item in education %}
+    <div class="cv-item">
+      <h3>{{ item.n.title }}</h3>
+      <div class="cv-dates">{{ item.range }}{% if item.n.geo %} · {{ item.n.geo }}{% endif %}</div>
+      <ul>{% for h in item.n.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+    </div>
+    {% empty %}
+    <p class="cv-meta">No education entries tagged in the admin yet.</p>
+    {% endfor %}
+
+    <h2>Skills</h2>
+    {{ meta.skills_line|safe }}
+
+    <h2>Selected practice &amp; writing</h2>
+    <ul>
+      {% for item in practice %}
+      <li><strong>{{ item.n.title }}</strong> — {{ item.range }}. {{ item.n.summary }}</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Interests</h2>
+    {{ meta.interests_line|safe }}
+  </article>
+</section>
+{% endblock %}

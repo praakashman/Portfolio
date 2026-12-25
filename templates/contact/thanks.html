@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}<title>Contact — message received</title>{% endblock %}
+{% block content %}
+<main style="min-height:100dvh;display:grid;place-items:center;padding:32px 16px">
+  <article style="max-width:520px;width:100%;background:linear-gradient(180deg,#f6efdb,#efe5cb);border:1px solid rgba(74,57,32,.38);border-radius:12px;box-shadow:0 10px 30px rgba(43,34,22,.18);padding:28px 30px 34px">
+    {% if limited %}
+    <h1 style="font-size:1.4rem;margin:0 0 10px">Slow down a little</h1>
+    <p class="d-sum">{{ detail }}</p>
+    <div class="d-actions"><a class="d-links" href="/#contact">Back to the form</a></div>
+    {% elif errors %}
+    <h1 style="font-size:1.4rem;margin:0 0 10px">Please check the form</h1>
+    <ul class="d-hi">
+      {% for k, msg in errors.items %}<li><strong>{{ k }}</strong>: {{ msg }}</li>{% endfor %}
+    </ul>
+    <div class="d-actions"><a href="/#contact" style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(74,57,32,.38);border-radius:99px;padding:7px 13px;background:rgba(246,239,219,.7);text-decoration:none">Back to the form</a></div>
+    {% else %}
+    <h1 style="font-size:1.4rem;margin:0 0 10px">Message received</h1>
+    <p class="d-sum">Thank you — your message has been logged and is waiting in the site owner’s inbox. Expect a reply within a few days.</p>
+    <div class="d-actions"><a href="/" style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(74,57,32,.38);border-radius:99px;padding:7px 13px;background:rgba(246,239,219,.7);text-decoration:none">Back to the atlas</a></div>
+    {% endif %}
+  </article>
+</main>
+{% endblock %}

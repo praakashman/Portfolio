@@ -1,0 +1,40 @@
+/* ---------- responsive ---------- */
+@media (max-width:640px){
+  #key{left:50%;top:auto;bottom:122px;transform:translateX(-50%);width:auto;display:flex;align-items:center;gap:2px;padding:5px;max-width:96vw}
+  .key-title,.key-hint,.k-count{display:none}
+  .keyrow{width:auto;padding:5px 8px;font-size:.74rem;gap:5px}
+  .keyrow svg{width:15px;height:15px}
+  #timebar{bottom:64px;width:min(560px,96vw);padding:8px 10px;gap:8px}
+  #readout{min-width:66px}
+  #eraRead{display:none}
+  #ident{top:10px;left:10px;max-width:64vw}
+  #identBtn{padding:9px 12px}
+  #identBtn .badge{margin-top:6px;font-size:.6rem}
+  #drawer{inset:auto 0 0 0;top:auto;width:100%;height:auto;max-height:84dvh}
+  #drawer article{height:auto;max-height:84dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding:18px 18px 32px}
+  #drawer[open] article{animation:sheetIn .32s ease}
+  @keyframes sheetIn{from{transform:translateY(48px);opacity:0}}
+  #elsPop,#globePop{bottom:58px}
+  .pop button,.pop a{padding:10px 9px}
+  #tip{max-width:210px;font-size:12px}
+  #toast{bottom:184px}
+}
+
+/* ---------- contrast style ---------- */
+body.style-contrast{--parch:#f8f3e8;--parch2:#ece3cf;--card:#fffdf6;--card2:#f3ecda;--ink:#171006;--ink-soft:#43341f;--line:rgba(35,25,10,.62);--line-soft:rgba(35,25,10,.42);--rust:#8f3413;--exp:#274a31;--prj:#5d3f14;--wri:#2f3f5e;--int:#6e2c24}
+body.style-contrast .marker .fg{stroke-width:2.1}
+body.style-contrast #routes path{stroke-dasharray:none;opacity:.55}
+body.style-contrast .lbl{font-weight:700}
+body.style-contrast .grat line{opacity:.2}
+
+/* ---------- motion / print ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  #stage,.grain,.vignette,#ident,#key,#timebar,.util,.pop,#drawer,#info,#toast,.skip,#noscript{display:none!important}
+  body{overflow:visible;background:#fff}
+  #cvView{display:block!important;position:static;background:#fff}
+  #cvView .cv{max-width:100%;padding:0}
+  #cvClose{display:none}
+}

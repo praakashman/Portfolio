@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}<title>{{ node.title }} — {{ node.category }} on the atlas</title>{% endblock %}
+{% block content %}
+<main style="min-height:100dvh;display:grid;place-items:center;padding:32px 16px">
+  <article style="max-width:560px;width:100%;background:linear-gradient(180deg,#f6efdb,#efe5cb);border:1px solid rgba(74,57,32,.38);border-radius:12px;box-shadow:0 10px 30px rgba(43,34,22,.18);padding:28px 30px 34px">
+    <div class="d-cat cat-{{ node.category }}">{% if node.is_port %}port · {% endif %}{{ node.category }}</div>
+    <h1 style="font-size:1.6rem;line-height:1.2;margin:0 0 4px">{{ node.title }}</h1>
+    <p class="d-sub">{{ node.subtitle }}</p>
+    <span class="d-dates">{{ range }}{% if node.geo %}<span class="geo">{{ node.geo }}</span>{% endif %}</span>
+    <p class="d-sum">{{ node.summary }}</p>
+
+    {% if essay %}
+    <div class="rtime">Field note · {{ rt }} min read · full text</div>
+    <div class="note-body">{{ essay.body|safe }}</div>
+    {% endif %}
+
+    {% if node.highlights %}
+    <div class="d-h">Key points</div>
+    <ul class="d-hi">{% for h in node.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if node.stack %}
+    <div class="d-h">Terrain &amp; tools</div>
+    <div class="pills">{% for s in node.stack %}<span>{{ s }}</span>{% endfor %}</div>
+    {% endif %}
+
+    {% if node.links %}
+    <div class="d-h">External links</div>
+    <div class="d-links">{% for l in node.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</div>
+    {% endif %}
+
+    {% if related %}
+    <div class="d-h">Related on the map</div>
+    <div class="pills">
+      {% for r in related %}<a class="xref" style="font-size:.72rem;border:1px solid #963f28;border-radius:99px;padding:3px 10px;background:rgba(150,63,40,.08);color:#963f28;text-decoration:none" href="/atlas/nodes/{{ r.slug }}/">{{ r.short }}</a>{% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="d-actions">
+      <a href="/?node={{ node.slug }}" style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(74,57,32,.38);border-radius:99px;padding:7px 13px;background:rgba(246,239,219,.7);text-decoration:none">View on the map</a>
+      <a href="/" style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(74,57,32,.38);border-radius:99px;padding:7px 13px;background:rgba(246,239,219,.7);text-decoration:none">Back to the atlas</a>
+    </div>
+  </article>
+</main>
+{% endblock %}
