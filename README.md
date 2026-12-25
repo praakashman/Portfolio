@@ -10,7 +10,7 @@
   <a href="https://portfolio-silk-rho-28.vercel.app/">Welcome to my portfolio</a>
 </h2>
 
-## What is functional (section by section)
+<!--## What is functional (section by section)
 
 | Section | Backed by | Notes |
 | --- | --- | --- |
@@ -97,14 +97,4 @@ python manage.py test        # 64 tests across nine suites, split by sector:
                              #           page views, JSON API, admin flow-through
                              #   contact: forms, services, JSON contract, no-JS
 ```
-
-## Deployment notes
-
-- Set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`.
-- `python manage.py collectstatic` and serve `/static/` via the web server
-  or WhiteNoise; run under gunicorn (`portfolio.wsgi`).
-- Swap the default LocMemCache for Redis so the contact rate limit works
-  across workers.
-- The plate is fully self-drawn SVG — no external tiles or requests, so the
-  site works offline and nothing third-party is loaded.
 
